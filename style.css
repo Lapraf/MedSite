@@ -114,6 +114,25 @@ nav a {
 }
 
 nav:hover{
+
+}
+
+.Serificates {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    max-width: 100%;
+    margin-top: 2rem;
+    margin-bottom: 2rem;
+}
+
+.Serificates img {
+    width: 45%;
+    height: auto;
+    object-fit: contain;
+    display: block;
 }
 
 @media (max-width: 768px) {
