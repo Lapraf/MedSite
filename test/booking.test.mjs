@@ -5,10 +5,10 @@ import { mkdtempSync, readFileSync, rmSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 import { application } from '../server.mjs';
-import { createStore, addDays, bounds, secret } from '../booking/store.mjs';
+import { createStore, addDays, bounds, secret, privacyVersion } from '../booking/store.mjs';
 import { telegram } from '../booking/telegram.mjs';
 
-const patient={ name:'Тест Пацієнт',phone:'067 000 00 00',consent:true };
+const patient={ name:'Тест Пацієнт',phone:'067 000 00 00',consent:true,privacyVersion };
 function temp(t) {
   const dir=mkdtempSync(join(tmpdir(),'medsite-test-'));
   t.after(()=>rmSync(dir,{recursive:true,force:true}));
@@ -79,7 +79,7 @@ test('private Telegram pairing, retry, confirmations and cancellation, no contac
   assert.equal(sent.shift().chat_id,'11');
   await assert.rejects(bot.connect({action:'renew'}),{status:400});
   const slot=store.list(false).slots.find(s=>s.day>bounds().today).id;
-  const {key,receipt}=store.reserve({...patient,slot});
+  const {key,receipt}=store.reserve({...patient,slot,telegramConsent:true});
   fail=true;
   await bot.flush();
   assert.equal(bot.status().failed,1);
@@ -100,6 +100,22 @@ test('private Telegram pairing, retry, confirmations and cancellation, no contac
   assert.match(sent[2].text,/підтвердив/);
   assert.match(sent[3].text,/скасовано/);
   assert.equal(bot.status().queued,0);
+  const paired=store.list(false).slots.find(s=>s.id!==slot).id;
+  const subscribed=store.reserve({...patient,slot:paired,telegramConsent:true});
+  store.subscribe(subscribed.key,44);
+  assert.equal(store.db.prepare('SELECT chat FROM appointments WHERE slot=?').get(paired).chat,'44');
+  store.change({slot:paired,receipt:subscribed.receipt,action:'unsubscribe'},false);
+  store.subscribe(subscribed.key,44);
+  assert.equal(store.db.prepare('SELECT chat FROM appointments WHERE slot=?').get(paired).chat,null);
+  assert.equal(store.db.prepare('SELECT count(*) AS n FROM notices WHERE slot=? AND chat IS NOT NULL').get(paired).n,0);
+  const next=store.list(false).slots.find(s=>s.id!==slot).id;
+  assert.throws(()=>store.reserve({...patient,slot:next,consent:false},true),{status:400});
+  const {key:withoutTelegram,receipt:nextReceipt}=store.reserve({...patient,slot:next});
+  assert.equal(withoutTelegram,null);
+  const recorded=store.list(true).slots.find(s=>s.id===next);
+  store.change({slot:next,created:recorded.created,action:'erase'},true);
+  assert.equal(store.db.prepare('SELECT count(*) AS n FROM appointments WHERE slot=?').get(next).n,0);
+  assert.throws(()=>store.change({slot:next,receipt:nextReceipt,action:'unsubscribe'},false),{status:409});
   store.db.close();
 });
 
@@ -133,12 +149,19 @@ test('activation, concurrent submissions, private receipt, permissions, logout a
   const book={...patient,slot};
   assert.equal((await call('/api/book',book,'','https://example.org')).status,403);
   assert.equal((await call('/api/book',{...book,consent:false})).status,400);
+  assert.equal((await call('/api/book',{...book,privacyVersion:'old'})).status,400);
   const race=await Promise.all([call('/api/book',book),call('/api/book',book)]);
   assert.deepEqual(race.map(r=>r.status).sort(),[200,409]);
   const {receipt}=race.find(r=>r.status===200).value;
   assert(!(await call('/api/calendar')).value.slots.some(s=>s.id===slot));
   const row=(await call('/api/doctor',null,cookie)).value.slots.find(s=>s.id===slot);
   assert.equal(row.name,patient.name);
+  assert.equal(row.consent_version,privacyVersion);
+  assert.equal(row.consent_source,'patient');
+  assert.equal((await call('/api/unsubscribe',{slot,receipt:'bad'})).status,409);
+  assert.equal((await call('/api/unsubscribe',{slot,receipt})).status,200);
+  assert.equal((await call('/api/manage',{action:'correct',slot,created:row.created,name:'Тест Виправлений',phone:patient.phone},cookie)).status,200);
+  assert.equal((await call('/api/doctor',null,cookie)).value.slots.find(s=>s.id===slot).name,'Тест Виправлений');
   assert.equal((await call('/api/manage',{action:'remove',slot},cookie)).status,409);
   assert.equal((await call('/api/manage',{action:'confirm',slot,created:row.created},cookie)).status,200);
   assert.equal((await call('/api/receipt',{receipt})).value.slot.confirmed,1);

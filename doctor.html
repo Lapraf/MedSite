@@ -102,19 +102,22 @@
   </main>
   <dialog id="manual">
     <form class="stack" id="manualForm">
-      <h2>Додати пацієнта</h2>
+      <h2 id="manualTitle">Додати пацієнта</h2>
       <p id="manualTime"></p>
       <label>Ім’я та прізвище<input name="name" autocomplete="off" minlength="2" maxlength="80" required></label>
       <label>Телефон<input name="phone" autocomplete="off" type="tel" maxlength="24" required></label>
+      <input type="hidden" name="privacyVersion" value="2026-12-23">
+      <label class="consent" id="manualConsent"><input type="checkbox" name="consent" required>Пацієнта поінформовано відповідно до <a href="privacy.html" target="_blank" rel="noopener noreferrer">політики конфіденційності</a> та отримано його згоду на обробку даних для запису та передачу хостингу Render за межі України.</label>
       <p id="manualError" role="alert"></p>
       <div class="row">
         <button type="button" class="outline-btn" id="dismiss">Назад</button>
-        <button type="submit" class="button">Записати</button>
+        <button type="submit" class="button" id="manualSubmit">Записати</button>
       </div>
     </form>
   </dialog>
   <footer class="wrap">
     <span>© Голомовзий Олег Вікторович</span>
+    <a href="privacy.html">Політика конфіденційності</a>
     <a href="booking.html">Запис на прийом</a>
   </footer>
 </body>

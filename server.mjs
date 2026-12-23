@@ -12,7 +12,7 @@ import { dailyBackup } from './booking/backup.mjs';
 const root = fileURLToPath(new URL('.',import.meta.url));
 const types = { '.html':'text/html; charset=utf-8', '.js':'text/javascript; charset=utf-8',
   '.css':'text/css; charset=utf-8', '.jpg':'image/jpeg', '.svg':'image/svg+xml' };
-const files = new Map(['index.html','about.html','style.css','site.js','booking.html','doctor.html',
+const files = new Map(['index.html','about.html','style.css','site.js','booking.html','doctor.html','privacy.html',
   'calendar.css','calendar.js', ...readdirSync(join(root,'assets')).filter(name=>/\.(jpg|svg)$/.test(name)).map(name=>'assets/'+name)]
   .map(name=>['/'+name.normalize(),join(root,name)]));
 files.set('/',join(root,'index.html'));
@@ -111,7 +111,7 @@ export function application({ demo=false, directory=join(root,'.medsite'), publi
     const ip=clientIp(req,render,publicOrigin);
     const available=bookingsOpen && (!render || !setup);
     if (req.method==='GET') {
-      if (path==='/api/calendar') return available ? {...store.list(false),demo} : {closed:true,demo};
+      if (path==='/api/calendar') return available ? {...store.list(false),demo,telegramAvailable:bot.enabled()} : {closed:true,demo};
       if (path==='/api/doctor') return admin
         ? {...store.list(true),admin,demo,telegram:bot.status()} : {admin:false,demo,setup};
       demand(false,'Не знайдено.',404);
@@ -153,12 +153,12 @@ export function application({ demo=false, directory=join(root,'.medsite'), publi
     if (path==='/api/receipt') {
       limit('receipt'+ip,60,60000);
       demand(typeof input.receipt==='string','Перевірте посилання.');
-      const row=db.prepare(`SELECT s.*,a.confirmed FROM appointments a JOIN slots s ON s.id=a.slot
-        WHERE a.receipt=?`).get(digest(input.receipt));
+      const row=db.prepare(`SELECT s.*,a.confirmed,(a.chat IS NOT NULL OR (a.pairing IS NOT NULL AND a.expires>?)) AS telegramActive FROM appointments a JOIN slots s ON s.id=a.slot
+        WHERE a.receipt=?`).get(Date.now(),digest(input.receipt));
       demand(row,'Запис недоступний або вже скасований.',404);
       return {slot:row, demo};
     }
-    if (path==='/api/book' || path==='/api/cancel') {
+    if (path==='/api/book' || path==='/api/cancel' || path==='/api/unsubscribe') {
       limit('public'+ip,30,15*60000);
       demand(Number.isSafeInteger(input.slot),'Оберіть час.');
       if (path==='/api/book') {
@@ -167,7 +167,7 @@ export function application({ demo=false, directory=join(root,'.medsite'), publi
         const {slot,receipt,key}=store.reserve(input);
         return {slot,receipt,telegram:key ? 'https://t.me/'+bot.status().username+'?start='+key : null};
       }
-      return store.change({...input,action:'cancel'},false);
+      return store.change({...input,action:path==='/api/unsubscribe'?'unsubscribe':'cancel'},false);
     }
     demand(admin,'Увійдіть у кабінет ще раз.',401);
     switch(path) {
@@ -190,6 +190,7 @@ export function application({ demo=false, directory=join(root,'.medsite'), publi
   const server=createServer(async(req,res)=>{
     res.setHeader('X-Content-Type-Options','nosniff');
     res.setHeader('Referrer-Policy','no-referrer');
+    if (publicOrigin) res.setHeader('Strict-Transport-Security','max-age=31536000');
     res.setHeader('Cache-Control','no-store');
     res.setHeader('Content-Security-Policy', "default-src 'self'; object-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'");
     res.setHeader('Content-Type','application/json; charset=utf-8');

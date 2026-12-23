@@ -21,5 +21,6 @@ export function dailyBackup(db,directory,now=new Date()) {
       copies.push(name);
     } finally { rmSync(pending,{force:true}); }
   }
-  for (const file of copies.sort().slice(0,-2)) rmSync(join(folder,file));
+  const oldest = new Date(now.getTime()-86400000).toISOString().slice(0,10)+'.sqlite';
+  for (const file of copies.sort().filter((file,index)=>file<oldest || index<copies.length-2)) rmSync(join(folder,file));
 }

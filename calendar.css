@@ -115,3 +115,8 @@ input[type=checkbox] { margin:1px 0 0; width:19px; height:19px; flex:none; accen
   .legend { margin:14px 0; }
   #manual { padding: 18px; }
 }
+
+.privacy { max-width: 880px; }
+.privacy h1 { margin-bottom: 12px; }
+.privacy h2:not(:first-child) { margin-top: 14px; }
+.privacy .panel a { text-decoration: underline; overflow-wrap: anywhere; }

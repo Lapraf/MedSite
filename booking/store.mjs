@@ -4,6 +4,7 @@ import { createHash, randomBytes } from 'node:crypto';
 export function demand(condition, message, status = 400) {
   if (!condition) throw Object.assign(new Error(message), { status });
 }
+export const privacyVersion = '2026-12-23';
 export const secret = () => randomBytes(32).toString('base64url');
 export const digest = value => createHash('sha256').update(value).digest('hex');
 
@@ -57,6 +58,11 @@ export function createStore(filename, notifyEnabled) {
     db.exec('BEGIN; ALTER TABLE notices ADD COLUMN slot INTEGER; ALTER TABLE notices ADD COLUMN expires INTEGER DEFAULT 0; COMMIT;');
   }
 
+  const columns = db.prepare('PRAGMA table_info(appointments)').all().map(column=>column.name);
+  for (const column of ['consent_version TEXT', 'consent_source TEXT', 'telegram_consent INTEGER']) {
+    if (!columns.includes(column.split(' ')[0])) db.exec('ALTER TABLE appointments ADD COLUMN '+column);
+  }
+
   function transaction(fn) {
     db.exec('BEGIN IMMEDIATE');
     try {
@@ -101,7 +107,7 @@ export function createStore(filename, notifyEnabled) {
     extend();
     const range = bounds();
     const slots = admin
-      ? db.prepare(`SELECT s.*,a.name,a.phone,a.confirmed,a.created,a.chat IS NOT NULL AS subscribed FROM slots s LEFT JOIN appointments a ON s.id=a.slot
+      ? db.prepare(`SELECT s.*,a.name,a.phone,a.confirmed,a.created,a.consent_version,a.consent_source,a.telegram_consent,a.chat IS NOT NULL AS subscribed FROM slots s LEFT JOIN appointments a ON s.id=a.slot
           WHERE day BETWEEN ? AND ? ORDER BY day,time`).all(addDays(range.today,-30), range.until)
       : db.prepare(`SELECT s.* FROM slots s LEFT JOIN appointments a ON s.id=a.slot
           WHERE a.slot IS NULL AND (day>? OR (day=? AND time>?)) AND day<=? ORDER BY day,time`)
@@ -140,7 +146,7 @@ export function createStore(filename, notifyEnabled) {
   const available = 'Цей час уже недоступний. Оберіть інший.';
   function reserve(input, manual=false) {
     const { name,phone } = contact(input);
-    demand(manual || input.consent===true, 'Потрібна згода на обробку контактних даних.');
+    demand(input.consent===true && input.privacyVersion===privacyVersion, 'Підтвердьте згоду за актуальною політикою конфіденційності.');
     return transaction(() => {
       const slot = db.prepare('SELECT * FROM slots WHERE id=?').get(input.slot);
       const { today, time } = bounds();
@@ -151,16 +157,16 @@ export function createStore(filename, notifyEnabled) {
         demand(total<2, 'Для цього номера вже є два майбутні записи.',429);
       }
       const receipt = secret();
-      const key = !manual && notifyEnabled() ? secret() : null;
-      const result = db.prepare(`INSERT OR IGNORE INTO appointments(slot,name,phone,receipt,confirmed,created,pairing,expires)
-        VALUES(?,?,?,?,?,?,?,?)`).run(input.slot,name,phone,digest(receipt),Number(manual),Date.now(),key && digest(key),Date.now()+900000);
+      const key = !manual && input.telegramConsent===true && notifyEnabled() ? secret() : null;
+      const result = db.prepare(`INSERT OR IGNORE INTO appointments(slot,name,phone,receipt,confirmed,created,pairing,expires,consent_version,consent_source)
+        VALUES(?,?,?,?,?,?,?,?,?,?)`).run(input.slot,name,phone,digest(receipt),Number(manual),Date.now(),key && digest(key),Date.now()+900000,privacyVersion,manual?'doctor':'patient');
       demand(result.changes===1,available,409);
       if (!manual) notice('Новий запис',slot);
       return { slot, receipt, key };
     });
   }
 
-  function change({ action, slot, receipt, created }, admin) {
+  function change({ action, slot, receipt, created, name, phone }, admin) {
     return transaction(() => {
       const row = db.prepare(`SELECT s.*,a.receipt,a.created,a.chat,a.confirmed FROM slots s LEFT JOIN appointments a ON a.slot=s.id
         WHERE s.id=?`).get(slot);
@@ -171,7 +177,17 @@ export function createStore(filename, notifyEnabled) {
       } else {
         demand(row.receipt && (admin ? row.created===created : typeof receipt==='string' && digest(receipt)===row.receipt),
           'Запис недоступний або вже скасований.',409);
-        if (action==='confirm' && admin) {
+        if (action==='unsubscribe') {
+          db.prepare('DELETE FROM notices WHERE slot=? AND chat IS NOT NULL').run(slot);
+          db.prepare('UPDATE appointments SET chat=NULL,pairing=NULL,telegram_consent=NULL WHERE slot=?').run(slot);
+        } else if (action==='correct' && admin) {
+          const details=contact({name,phone});
+          db.prepare('UPDATE appointments SET name=?,phone=? WHERE slot=?').run(details.name,details.phone,slot);
+        } else if (action==='erase' && admin) {
+          db.prepare('DELETE FROM notices WHERE slot=?').run(slot);
+          db.prepare('DELETE FROM appointments WHERE slot=?').run(slot);
+          if (row.day>bounds().today || (row.day===bounds().today && row.time>bounds().time)) db.prepare('DELETE FROM slots WHERE id=?').run(slot);
+        } else if (action==='confirm' && admin) {
           demand(!row.confirmed,'Запис уже підтверджено.',409);
           if (row.chat) notice('Лікар підтвердив прийом',row,row.chat);
           db.prepare('UPDATE appointments SET confirmed=1 WHERE slot=?').run(slot);
@@ -195,7 +211,7 @@ export function createStore(filename, notifyEnabled) {
       const row=db.prepare(`SELECT s.*,a.confirmed FROM appointments a JOIN slots s ON a.slot=s.id
         WHERE a.pairing=? AND a.expires>?`).get(digest(key),Date.now());
       if (!row) return;
-      db.prepare('UPDATE appointments SET chat=?, pairing=NULL WHERE slot=?').run(String(chat),row.id);
+      db.prepare('UPDATE appointments SET chat=?, pairing=NULL, telegram_consent=? WHERE slot=?').run(String(chat),Date.now(),row.id);
       notice(row.confirmed?'Прийом підтверджено':'Запис отримано. Очікуйте підтвердження лікаря',row,String(chat));
     });
   }

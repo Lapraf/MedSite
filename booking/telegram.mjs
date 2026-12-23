@@ -62,7 +62,7 @@ export function telegram(db, file, subscribe, call = botCall) {
       config=null;
       offset=0;
       offline=false;
-      db.exec('DELETE FROM notices; UPDATE appointments SET chat=NULL, pairing=NULL');
+      db.exec('DELETE FROM notices; UPDATE appointments SET chat=NULL, pairing=NULL,telegram_consent=NULL');
     } else if (input.action==='start') {
       demand(!config && typeof input.token==='string' && /^\d{5,16}:[\w-]{25,90}$/.test(input.token),
         'Перевірте токен бота.');

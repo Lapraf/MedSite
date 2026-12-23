@@ -51,8 +51,11 @@
                 <label>Ім’я та прізвище<input name="name" autocomplete="name" minlength="2" maxlength="80" required></label>
                 <label>Телефон<input name="phone" autocomplete="tel" type="tel" placeholder="+380 67 123 45 67" maxlength="24" required></label>
               </div>
-              <label class="consent"><input type="checkbox" name="consent" required>Погоджуюся на обробку імені й телефону для організації прийому.</label>
-              <small>Контакти доступні лікарю в кабінеті. Вони видаляються під час скасування або через 30 днів після прийому.</small>
+              <input type="hidden" name="privacyVersion" value="2026-12-23">
+              <p class="summary">Володілець даних — Голомовзий Олег Вікторович. Дані використовуються для організації прийому. Докладніше про зберігання, отримувачів, Ваші права та звернення — у <a href="privacy.html" target="_blank" rel="noopener noreferrer">політиці конфіденційності</a>.</p>
+              <label class="consent"><input type="checkbox" name="consent" required>Я ознайомився(-лася) з політикою конфіденційності та даю згоду на обробку імені, прізвища, телефону, факту звернення, дати й часу прийому для організації запису та передачу цих даних хостингу Render за межі України для роботи сайту.</label>
+              <label class="consent" id="telegramConsent" hidden><input type="checkbox" name="telegramConsent">Хочу отримувати сповіщення через Telegram. Погоджуюся на обробку ідентифікатора чату та передачу Telegram дати, часу й статусу запису для доставки повідомлень, у тому числі за межі України. Це добровільно.</label>
+              <small>Активні записи зберігаються до скасування або закінчення 30 днів після дати прийому. Резервні копії можуть зберігатися довше.</small>
               <button class="button">Записатися</button>
             </form>
           </div>
@@ -64,11 +67,12 @@
         <p id="instructions">Час зарезервовано. Лікар підтвердить прийом у Telegram або зв’яжеться з вами телефоном.</p>
         <div id="subscribe" class="stack" hidden>
           <a class="button" id="botLink" target="_blank" rel="noreferrer">Підключити Telegram ↗</a>
-          <small>Натисніть «Старт» у чаті з ботом протягом 15 хвилин. Бот повідомлятиме про підтвердження або скасування цього запису. Він отримає номер чату, дату й час. Не пересилайте посилання.</small>
+          <small>Натисніть «Старт» у чаті з ботом протягом 15 хвилин. Бот повідомлятиме про підтвердження або скасування цього запису. Він отримає номер чату, дату й час. Ви можете відкликати згоду на Telegram через особисте посилання. Не пересилайте посилання.</small>
         </div>
         <div id="manage" class="stack">
-          <button class="outline-btn" id="copy">Скопіювати посилання для скасування</button>
+          <button class="outline-btn" id="copy">Скопіювати особисте посилання</button>
           <small id="copied" role="status">Збережіть посилання приватно. Кожен, хто його має, зможе скасувати цей запис.</small>
+          <button id="unsubscribe" class="outline-btn" hidden>Відключити сповіщення Telegram</button>
           <button id="cancel" class="danger">Скасувати запис</button>
         </div>
         <a href="booking.html">Повернутися до календаря →</a>
@@ -78,6 +82,7 @@
   </main>
   <footer class="wrap">
     <span>© Голомовзий Олег Вікторович</span>
+    <a href="privacy.html">Політика конфіденційності</a>
     <a href="doctor.html">Кабінет лікаря</a>
   </footer>
 </body>

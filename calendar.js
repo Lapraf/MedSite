@@ -9,7 +9,7 @@ const dateLabel = day => new Date(day+'T12:00:00Z').toLocaleDateString('uk-UA', 
 const capitalize = value => value.charAt(0).toUpperCase()+value.slice(1);
 const slotLabel = slot => capitalize(dateLabel(slot.day)) + ', ' + slot.time;
 const past = slot => slot.day<data.today || (slot.day===data.today && slot.time<=data.time);
-let data, selectedDay, selectedSlot, month, receipt, manualSlot;
+let data, selectedDay, selectedSlot, month, receipt, manualSlot, manualAction;
 
 function element(tag,text,cls='') {
   const node=document.createElement(tag);
@@ -162,6 +162,8 @@ async function load(fresh) {
   byId('demo').hidden=!data.demo;
   if (!doctor) {
     byId('closed').hidden=!data.closed;
+    byId('telegramConsent').hidden=!data.telegramAvailable;
+    byId('patient').elements.telegramConsent.disabled=!data.telegramAvailable;
     if (data.closed) {
       byId('app').hidden=true;
       return;
@@ -211,6 +213,7 @@ function showReceipt(result,key) {
     byId('instructions').textContent='Лікар підтвердив ваш запис.';
   }
   if(!telegram && !slot.confirmed) byId('instructions').textContent='Час зарезервовано. Очікуйте підтвердження лікаря. Статус можна перевірити за посиланням нижче.';
+  byId('unsubscribe').hidden=!(telegram || slot.telegramActive);
   if(telegram) {
     byId('subscribe').hidden=false;
     byId('botLink').href=telegram;
@@ -223,7 +226,7 @@ function patientEvents() {
   submit('patient',async (fields,form)=>{
     if(!selectedSlot) return;
     try {
-      const result=await request('book',{...fields,slot:selectedSlot.id,consent:fields.consent==='on'});
+      const result=await request('book',{...fields,slot:selectedSlot.id,consent:fields.consent==='on',telegramConsent:fields.telegramConsent==='on'});
       form.reset();
       history.replaceState(null,'','#'+result.receipt);
       showReceipt(result,result.receipt);
@@ -238,6 +241,11 @@ function patientEvents() {
       byId('copied').textContent='Посилання скопійовано. Не передавайте його іншим людям.';
     } catch { byId('copied').textContent='Скопіюйте адресу з рядка браузера.'; }
   };
+  byId('unsubscribe').onclick=()=>run(async()=>{
+    await request('unsubscribe',receipt);
+    byId('subscribe').hidden=byId('unsubscribe').hidden=true;
+    byId('instructions').textContent='Сповіщення Telegram відключено. Статус запису можна перевірити за особистим посиланням.';
+  },byId('unsubscribe'));
   byId('cancel').onclick=()=>run(async()=>{
     if(!confirm('Скасувати прийом і звільнити час для інших пацієнтів?')) return;
     await request('cancel',receipt);
@@ -268,7 +276,14 @@ function appointment(slot,showDate) {
     phone.href='tel:'+slot.phone;
     info.append(phone,element('small',(slot.confirmed?'Підтверджено':'Очікує підтвердження')+
       (slot.subscribed?' · Telegram':' · Телефон'),slot.confirmed?'confirmed':'pending'));
+    info.append(element('small',slot.consent_version ? 'Згода від '+new Date(slot.created).toLocaleDateString('uk-UA')+' · редакція '+slot.consent_version+(slot.consent_source==='doctor'?' · внесено лікарем':'') : 'Попередня редакція згоди'));
   } else info.append(element('small',slot.minutes+' хв'));
+  if(slot.name) {
+    buttons.append(action('Виправити дані',()=>openManual(slot,'correct')));
+    buttons.append(action('Видалити дані',()=>{
+      if(confirm('Видалити персональні дані цього запису та припинити сповіщення? Майбутній час буде закрито.')) return manage(slot,'erase');
+    },'danger'));
+  }
   if(past(slot)) return row;
   if(slot.name) {
     if(!slot.confirmed) buttons.append(action('Підтвердити',()=>manage(slot,'confirm')));
@@ -277,18 +292,32 @@ function appointment(slot,showDate) {
       if(confirm('Скасувати прийом '+slotLabel(slot)+' і закрити цей час? '+note)) return manage(slot,'cancel');
     },'danger'));
   } else {
-    buttons.append(action('Записати',()=>{
-      manualSlot=slot;
-      byId('manualError').textContent='';
-      byId('manualTime').textContent=slotLabel(slot);
-      document.querySelector('#manual form').reset();
-      byId('manual').showModal();
-    }));
+    buttons.append(action('Записати',()=>openManual(slot,'manual')));
     buttons.append(action('Закрити час',()=>{
       if(confirm('Прибрати '+slotLabel(slot)+' з розкладу?')) return manage(slot,'remove');
     },'danger'));
   }
   return row;
+}
+
+function openManual(slot,action) {
+  manualSlot=slot;
+  manualAction=action;
+  const form=byId('manualForm');
+  form.reset();
+  const correcting=action==='correct';
+  byId('manualError').textContent='';
+  byId('manualTime').textContent=slotLabel(slot);
+  byId('manualTitle').textContent=correcting?'Виправити контактні дані':'Додати пацієнта';
+  byId('manualSubmit').textContent=correcting?'Зберегти':'Записати';
+  byId('manualConsent').hidden=correcting;
+  form.elements.consent.disabled=correcting;
+  form.elements.consent.required=!correcting;
+  if(correcting) {
+    form.elements.name.value=slot.name;
+    form.elements.phone.value=slot.phone;
+  }
+  byId('manual').showModal();
 }
 
 function renderBot() {
@@ -330,7 +359,7 @@ function doctorEvents() {
   byId('refresh').onclick=()=>run(load);
   byId('dismiss').onclick=()=>byId('manual').close();
   submit('manualForm',async fields=>{
-    await manage(manualSlot,'manual',fields);
+    await manage(manualSlot,manualAction,{...fields,consent:fields.consent==='on'});
     byId('manual').close();
   },'manualError');
   submit('schedule',async fields=>{
