@@ -1,0 +1,17 @@
+.DS_Store
+.medsite/
+.medsite-*/
+activation.txt
+telegram.json
+telegram.json.tmp
+.env
+.env.*
+*.sqlite*
+*.db
+*.db-*
+*.log
+*.pem
+*.key
+backups/
+coverage/
+node_modules/

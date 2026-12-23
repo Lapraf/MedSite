@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: medsite
+    runtime: node
+    region: frankfurt
+    plan: 0.5c-512mb
+    numInstances: 1
+    branch: main
+    autoDeployTrigger: "off"
+    buildCommand: node --test test/*.test.mjs
+    startCommand: node server.mjs
+    healthCheckPath: /healthz
+    disk:
+      name: medsite-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: MEDSITE_DIR
+        value: /var/data/medsite

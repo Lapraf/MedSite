@@ -1,38 +1,120 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="uk">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Голомовзий Олег Вікторович</title>
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&display=swap" rel="stylesheet" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Олег Голомовзий — ортопед-травматолог у Києві</title>
+  <meta name="description" content="Олег Вікторович Голомовзий, ортопед-травматолог вищої категорії. Діагностика та лікування травм суглобів і сухожиль, артроскопія. Київ, вул. Загорівська, 1.">
+  <link rel="icon" href="assets/logo.svg">
   <link rel="stylesheet" href="style.css">
+  <script src="site.js" defer></script>
 </head>
-<body>
-  <nav>
-    <a href="index.html">Головна</a>
-    <a href="about.html">Про лікаря</a>
-  </nav>
-  <div class="hero">
-    <img src="assets/mm.jpg" alt="Фото лікаря">
-    <div class="hero-text">
-      <h1>Голомовзий Олег Вікторович</h1>
-      <p>Ортопед-травматолог</p>
+<body id="top">
+  <a class="skip" href="#main">До основного вмісту</a>
+  <header class="wrap">
+    <a class="brand" href="index.html" aria-label="Олег Голомовзий — головна">
+      <img src="assets/logo.svg" width="36" height="36" alt="">Олег Голомовзий
+    </a>
+    <button class="menu-toggle" hidden aria-label="Меню" aria-controls="menu" aria-expanded="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+    <nav id="menu" aria-label="Основна навігація">
+      <a href="about.html">Про лікаря</a>
+      <a href="#treatment">Напрями лікування</a>
+      <a href="about.html#education">Освіта</a>
+      <a href="#visit">Де приймаю</a>
+    </nav>
+    <a class="location" href="booking.html">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="17" rx="3"/><path d="M8 2v5m8-5v5M3 10h18m-13 5 3 3 5-5"/></svg>
+      Записатися
+    </a>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="name">
+      <div class="intro wrap">
+        <div class="tag">Ортопед-травматолог</div>
+        <h1 id="name">Олег<br>Голомовзий</h1>
+        <p>Діагностика та лікування травм і захворювань суглобів. Артроскопічні операції в Києві.</p>
+        <div class="actions">
+          <a class="button" href="booking.html">Запис на прийом
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg>
+          </a>
+          <a class="more" href="about.html">Про лікаря
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="knee">
+        <img src="assets/knee.jpg" alt="Стилізована модель колінного суглоба" width="1100" height="1100" fetchpriority="high">
+        <a class="point" href="#arthroscopy" aria-label="Про артроскопію">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg>
+        </a>
+      </div>
+    </section>
+
+    <div class="facts wrap">
+      <a href="about.html#experience">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="17" rx="3"/><path d="M8 2v5m8-5v5M3 10h18m-13 5 3 3 5-5"/></svg>
+        <span><b>З 2002 року</b>в ортопедії та травматології</span>
+      </a>
+      <a href="about.html#experience">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="7"/><path d="m9 9 2 2 4-4M7.5 14.5 6 22l6-3 6 3-1.5-7.5"/></svg>
+        <span><b>Вища категорія</b>з 2011 року</span>
+      </a>
+      <a href="#visit">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.85"/></svg>
+        <span><b>Київ</b>вул. Загорівська, 1</span>
+      </a>
     </div>
-  </div>
-  <section>
-    <h2>Про мене</h2>
-    <div class="card">
-      <p>Я - лікар ортопед-травматолог. Працюю на посаді лікаря ортопеда-травматолога 23 роки.</p>
-    </div>
-    <h2>Контакти</h2>
-    <div class="card">
-      <p>м. Київ, вул. Загорівська 1</p>
-      <p>+38(000)-000-00-00</p>
-      <p><a href="mailto:doctor@ivanenko.ua">name@name.com</a></p>
+
+    <section class="treatment wrap" id="treatment">
+      <div>
+        <h2>Напрями лікування</h2>
+        <p>Я Олег Голомовзий, ортопед-травматолог вищої категорії. Проводжу консультації, консервативне лікування та операції на суглобах і сухожиллях.</p>
+        <a class="more" href="about.html#qualifications">Моя кваліфікація
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg>
+        </a>
+      </div>
+      <div>
+        <details open>
+          <summary>Травми та захворювання суглобів</summary>
+          <p>Діагностую та лікую травми, їхні наслідки й дегенеративно-дистрофічні захворювання суглобів.</p>
+        </details>
+        <details id="arthroscopy">
+          <summary>Артроскопія</summary>
+          <p>Проводжу артроскопічні операції на колінному, плечовому, кульшовому, ліктьовому та гомілковостопному суглобах.</p>
+        </details>
+        <details>
+          <summary>Ушкодження сухожиль</summary>
+          <p>Застосовую консервативні методи лікування та виконую малоінвазивні операції на сухожиллях.</p>
+        </details>
+        <details>
+          <summary>Обмеження рухливості суглобів</summary>
+          <p>Лікую контрактури суглобів, що виникли після травми або тривалого знерухомлення. Використовую артроскопічні та інші малоінвазивні методи.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <section id="visit" aria-labelledby="address">
+    <div class="wrap visit">
+      <div>
+        <h2 class="tag" id="address">Адреса прийому</h2>
+        <address>Київ, вул. Загорівська, 1</address>
+        <p class="hours">Пн–Пт 08:30–09:30<br>Вт-Ср 14:00–15:00</p>
+        <a class="more" href="booking.html">Записатися на прийом →</a>
+      </div>
+      <a class="button" href="https://www.google.com/maps/search/?api=1&amp;query=Київ%2C+вул.+Загорівська%2C+1" target="_blank" rel="noopener noreferrer">
+        Відкрити на карті
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg>
+      </a>
     </div>
   </section>
-  <footer>
-    &copy; 2025 Голомовзий Олег Вікторович. Усі права захищено.
+  <footer class="wrap">
+    <span>© Голомовзий Олег Вікторович</span>
+    <a href="doctor.html">Кабінет лікаря</a>
+    <a href="#top">Нагору ↑</a>
   </footer>
 </body>
 </html>

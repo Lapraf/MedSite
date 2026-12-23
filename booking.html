@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Запис на прийом — Олег Голомовзий</title>
+  <meta name="robots" content="noindex,nofollow">
+  <link rel="icon" href="assets/logo.svg">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="calendar.css">
+  <script src="calendar.js" defer></script>
+</head>
+<body>
+  <header class="wrap">
+    <a class="brand" href="index.html"><img src="assets/logo.svg" width="36" height="36" alt="">Олег Голомовзий</a>
+    <a href="index.html" class="more">← Головна</a>
+  </header>
+  <main>
+    <div class="wrap workspace">
+      <div id="demo" hidden>Демонстраційний режим. Вводьте лише вигадані дані. Реального запису й надсилання повідомлень немає.</div>
+      <div class="row heading">
+        <h1>Запис на прийом</h1>
+        <button hidden id="logout" class="outline-btn">Вийти</button>
+      </div>
+      <p id="error" role="alert"></p>
+      <p id="loading" role="status">Завантажуємо розклад…</p>
+      <section class="panel stack" id="closed" hidden>
+        <h2>Онлайн-запис тимчасово закрито</h2>
+        <p>Будь ласка, спробуйте пізніше. Якщо ви вже записалися, перевірте статус за особистим посиланням.</p>
+        <a href="index.html#visit">Адреса та години прийому →</a>
+      </section>
+      <div id="app" hidden>
+        <div class="context">Ортопед-травматолог · <span id="duration">15 хв</span> <span>Київ, вул. Загорівська, 1</span></div>
+        <div class="columns">
+          <div class="panel date-panel">
+            <div class="row month">
+              <button id="previous" aria-label="Попередній місяць">‹</button>
+              <h2 id="month" aria-live="polite"></h2>
+              <button id="next" aria-label="Наступний місяць">›</button>
+            </div>
+            <div class="week" aria-hidden="true"><b>Пн</b><b>Вт</b><b>Ср</b><b>Чт</b><b>Пт</b><b>Сб</b><b>Нд</b></div>
+            <div id="days" class="week"></div>
+            <div class="legend"><span class="dot"></span>Є вільний час</div>
+            <button id="nearest" class="outline-btn">Найближчий вільний час</button>
+          </div>
+          <div class="panel content">
+            <div class="row"><h2 id="day"></h2><span class="zone">Київ</span></div>
+            <div id="slots" aria-live="polite"></div>
+            <form id="patient" class="stack" hidden>
+              <div class="fields">
+                <label>Ім’я та прізвище<input name="name" autocomplete="name" minlength="2" maxlength="80" required></label>
+                <label>Телефон<input name="phone" autocomplete="tel" type="tel" placeholder="+380 67 123 45 67" maxlength="24" required></label>
+              </div>
+              <label class="consent"><input type="checkbox" name="consent" required>Погоджуюся на обробку імені й телефону для організації прийому.</label>
+              <small>Контакти доступні лікарю в кабінеті. Вони видаляються під час скасування або через 30 днів після прийому.</small>
+              <button class="button">Записатися</button>
+            </form>
+          </div>
+        </div>
+      </div>
+      <section id="receipt" class="panel stack" hidden>
+        <h2 id="receiptTitle">Запис отримано</h2>
+        <p id="when"></p>
+        <p id="instructions">Час зарезервовано. Лікар підтвердить прийом у Telegram або зв’яжеться з вами телефоном.</p>
+        <div id="subscribe" class="stack" hidden>
+          <a class="button" id="botLink" target="_blank" rel="noreferrer">Підключити Telegram ↗</a>
+          <small>Натисніть «Старт» у чаті з ботом протягом 15 хвилин. Бот повідомлятиме про підтвердження або скасування цього запису. Він отримає номер чату, дату й час. Не пересилайте посилання.</small>
+        </div>
+        <div id="manage" class="stack">
+          <button class="outline-btn" id="copy">Скопіювати посилання для скасування</button>
+          <small id="copied" role="status">Збережіть посилання приватно. Кожен, хто його має, зможе скасувати цей запис.</small>
+          <button id="cancel" class="danger">Скасувати запис</button>
+        </div>
+        <a href="booking.html">Повернутися до календаря →</a>
+      </section>
+      <noscript>Увімкніть JavaScript, щоб відкрити календар.</noscript>
+    </div>
+  </main>
+  <footer class="wrap">
+    <span>© Голомовзий Олег Вікторович</span>
+    <a href="doctor.html">Кабінет лікаря</a>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Олег Голомовзий — три варіанти головної</title>
+  <link rel="stylesheet" href="design.css">
+  <style>
+    body {margin:0; background:#eff1f4}
+    #preview {max-width:1600px;margin:auto}
+    #choices {background:#202329; display:flex; justify-content:center; gap:4px; padding:9px 3px}
+    #choices button {font:500 clamp(12px,1.7vw,14px) system-ui; color:#e0e4e8; padding:10px clamp(7px,2vw,20px); border:0; border-radius:24px; background:none; cursor:pointer}
+    #choices [aria-pressed=true] {background:white;color:#202329}
+  </style>
+</head>
+<body>
+  <nav id="choices" aria-label="Варіант дизайну">
+    <button aria-pressed="true">1. Клінічний</button>
+    <button aria-pressed="false">2. Теплий</button>
+    <button aria-pressed="false">3. Спортивний</button>
+  </nav>
+  <main id="preview">
+    <div id="ortho-concepts" class="viz-carousel" aria-label="Дизайни головної сторінки лікаря" data-previous-label="Попередній дизайн" data-next-label="Наступний дизайн">
+      <section data-variant="Клінічний" class="med clinical" aria-label="Клінічний">
+        <div class="layout">
+          <header>
+            <div class="brand"><i data-symbol="cross"></i>Олег Голомовзий</div>
+            <nav><button data-view="bio">Про лікаря</button><button data-view="practice">Напрями лікування</button><button data-view="study">Освіта</button></nav>
+            <button class="location" data-view="visit"><i data-symbol="pin"></i>Де приймаю</button>
+          </header>
+          <div class="hero">
+            <div class="knee">
+              <img src="../assets/knee.jpg" alt="Стилізована модель колінного суглоба">
+              <button class="point" aria-label="Про артроскопію" data-view="scope"><i data-symbol="plus"></i></button>
+            </div>
+            <div class="intro">
+              <div class="tag">Ортопед-травматолог</div>
+              <h1>Олег<br>Голомовзий</h1>
+              <p>Діагностика та лікування травм і захворювань суглобів. Артроскопічні операції в Києві.</p>
+              <div class="actions">
+                <button class="cta" data-view="practice">Напрями лікування <i data-symbol="arrow"></i></button>
+                <button class="more" data-view="bio">Про лікаря <i data-symbol="up"></i></button>
+              </div>
+            </div>
+          </div>
+          <div class="facts">
+            <button data-view="bio"><i data-symbol="calendar"></i><span><b>З 2002 року</b>в ортопедії та травматології</span></button>
+            <button data-view="study"><i data-symbol="award"></i><span><b>Вища категорія</b>з 2011 року</span></button>
+            <button data-view="visit"><i data-symbol="pin"></i><span><b>Київ</b>вул. Загорівська, 1</span></button>
+          </div>
+        </div>
+      </section>
+      <section data-variant="Теплий" class="med warm" aria-label="Теплий" hidden>
+        <div class="layout">
+          <header>
+            <div class="brand"><i data-symbol="sun"></i>Олег Голомовзий</div>
+            <nav><button data-view="bio">Про мене</button><button data-view="practice">З чим звертатися</button></nav>
+            <button class="location" data-view="visit">Прийом у Києві <i data-symbol="up"></i></button>
+          </header>
+          <div class="hero">
+            <div class="portrait"><img src="images/walk.jpg" alt="Прогулянка гірською стежкою"></div>
+            <div class="intro">
+              <div class="tag">Ортопед-травматолог у Києві</div>
+              <h1>Свобода<br><em>руху</em> щодня</h1>
+              <p>Я Олег Голомовзий. З 2002 року допомагаю людям із травмами та захворюваннями суглобів повертатися до звичних справ.</p>
+              <button class="cta" data-view="practice">З чим можна звернутися <i data-symbol="arrow"></i></button>
+            </div>
+          </div>
+          <div class="links">
+            <button data-view="bio">Моя практика<i data-symbol="up"></i></button>
+            <button data-view="study">Освіта та досвід<i data-symbol="up"></i></button>
+            <button data-view="visit">Адреса прийому<i data-symbol="up"></i></button>
+          </div>
+        </div>
+      </section>
+      <section data-variant="Спортивний" class="med sport" aria-label="Спортивний" hidden>
+        <div class="layout">
+          <header>
+            <div class="brand"><i data-symbol="motion"></i>Олег Голомовзий</div>
+            <nav><button data-view="bio">Про лікаря</button><button data-view="practice">Спеціалізація</button><button data-view="study">Кваліфікація</button></nav>
+            <button class="location" data-view="visit">Прийом у Києві <i data-symbol="up"></i></button>
+          </header>
+          <div class="hero">
+            <img class="runner" src="images/runner.jpg" alt="Спортсмен на біговій доріжці">
+            <div class="intro">
+              <div class="tag">Ортопедія та травматологія</div>
+              <h1>Повернення<br><em>до руху</em></h1>
+              <p>Олег Голомовзий, ортопед-травматолог вищої категорії. Лікування травм суглобів і сухожиль.</p>
+              <button class="cta" data-view="bio">Про лікаря <i data-symbol="up"></i></button>
+            </div>
+          </div>
+          <div class="services">
+            <button data-view="trauma"><small>01</small>Травми суглобів<i data-symbol="up"></i></button>
+            <button data-view="scope"><small>02</small>Артроскопія<i data-symbol="up"></i></button>
+            <button data-view="tendons"><small>03</small>Сухожилля<i data-symbol="up"></i></button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+  <script src="design.js"></script>
+  <script>
+    const options = [...document.querySelectorAll('#choices button')];
+    const variants = [...document.querySelectorAll('[data-variant]')];
+    function showDesign() {
+      const index = ['#1','#2','#3'].indexOf(location.hash);
+      options.forEach((button, i) => {
+        variants[i].hidden = i !== Math.max(index, 0);
+        button.setAttribute('aria-pressed', String(!variants[i].hidden));
+      });
+    }
+    options.forEach((button,i) => button.onclick = () => location.hash = String(i + 1));
+    window.addEventListener('hashchange', showDesign);
+    showDesign();
+  </script>
+</body>
+</html>

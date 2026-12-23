@@ -1,0 +1,202 @@
+#ortho-concepts .med {
+  container-type:inline-size;
+  color-scheme:light;
+  --paper:#fff;
+  --ink:#112c50;
+  --accent:#115ed5;
+  --soft:#425b75;
+  --rule:#d4e1f0;
+  --round:12px;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:"Helvetica Neue",Arial,sans-serif;
+  text-align:left;
+}
+#ortho-concepts .warm {
+  --paper:#faf7ef;
+  --ink:#1e4338;
+  --accent:#30634e;
+  --soft:#475e52;
+  --rule:#ced4c8;
+  --round:50px;
+  --serif:Georgia,"Times New Roman",serif;
+}
+#ortho-concepts .sport {
+  color-scheme:dark;
+  --paper:#070e1b;
+  --ink:#fff;
+  --accent:#cefd53;
+  --soft:#e1e8f1;
+  --rule:#2b3647;
+  --round:3px;
+}
+#ortho-concepts .med[hidden] { display:none }
+#ortho-concepts .med * {box-sizing:border-box}
+#ortho-concepts .layout {
+  font-size:clamp(12px,1.25cqw,20px);
+  line-height:1.4;
+  display:grid;
+  grid-template-rows:7.2cqw 45.5cqw 11.3cqw;
+}
+#ortho-concepts .med :is(h1,h2,p,header,nav) {margin:0; padding:0; color:inherit; font:inherit; background:none}
+#ortho-concepts .med button {
+  appearance:none;
+  font:inherit; color:inherit; background:none; padding:0; border:0; margin:0;
+  display:inline-flex; align-items:center; gap:.6em;
+  cursor:pointer; text-align:left; transition:opacity .16s;
+}
+#ortho-concepts .med button:hover {opacity:.76}
+#ortho-concepts .med i {display:inline-flex; flex:none; font-style:normal}
+#ortho-concepts .med svg {display:block;width:1.25em;height:1.25em}
+#ortho-concepts .med img {display:block; width:100%; height:100%; object-fit:cover}
+#ortho-concepts .med header {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 5.8cqw;
+  font-size:max(12px,1.16cqw);
+  font-weight:500;
+}
+#ortho-concepts .brand {display:flex;align-items:center;gap:.47em;font-size:1.63cqw;letter-spacing:-.045em;font-weight:700}
+#ortho-concepts .brand i {color:var(--accent);font-size:1.6em}
+#ortho-concepts .med nav {display:flex;gap:2.75cqw}
+#ortho-concepts .med .location {color:var(--accent);font-weight:600}
+#ortho-concepts .clinical .location {padding:.68em 1.1em; border:1px solid #bfd4f4; border-radius:var(--round)}
+#ortho-concepts .hero {position:relative;display:flex;align-items:center;isolation:isolate}
+#ortho-concepts .intro {margin-left:5.8cqw; position:relative}
+#ortho-concepts .tag {
+  font-size:max(10px,1.03cqw);letter-spacing:.115em;text-transform:uppercase;
+  color:var(--accent);font-weight:600;display:flex;align-items:center;gap:.9em;
+}
+#ortho-concepts .med h1 {
+  font-size:calc(6.2cqw * var(--scale,1)); line-height:1.01; letter-spacing:-.06em;
+  font-weight:600; margin:1.65cqw 0 1.9cqw;
+}
+#ortho-concepts .med p {font-size:max(14px,1.52cqw);line-height:1.55;color:var(--soft);width:35cqw}
+#ortho-concepts .actions {display:flex;gap:2.6cqw;margin-top:2.8cqw}
+#ortho-concepts .med .cta {
+  font-weight:600; background:var(--accent);color:white;
+  gap:1.3em;min-height:44px; padding:1.15em 1.55em; border-radius:var(--round);
+}
+#ortho-concepts .med .more {font-weight:500;gap:.35em}
+#ortho-concepts .clinical .hero {background:linear-gradient(108deg,#f2f8ff,#d6ebff)}
+#ortho-concepts .clinical .tag::before {content:"";width:2.5em;height:2px;background:currentColor}
+#ortho-concepts .knee {position:absolute;inset:0 0 0 auto;width:52%;height:100%}
+#ortho-concepts .knee img {mask-image:linear-gradient(90deg,transparent,#000 26%);object-position:center 56%}
+#ortho-concepts .med .point {
+  position:absolute;left:39%;top:54%;transform:translate(-50%,-50%);
+  background:var(--accent);color:white; border-radius:50%;
+  width:3.2cqw;aspect-ratio:1;justify-content:center;
+  box-shadow:0 0 0 .6cqw #ffffff70, 0 0 0 .7cqw #ffffffaa;
+}
+#ortho-concepts .facts,#ortho-concepts .links,#ortho-concepts .services {display:grid;grid-template-columns:repeat(3,1fr);align-items:center}
+#ortho-concepts .facts {margin:0 5.8cqw;grid-template-columns:1.07fr 1.1fr .83fr}
+#ortho-concepts .facts button {gap:1.3cqw;color:var(--soft);font-size:max(12px,1.18cqw)}
+#ortho-concepts .facts button+button {border-left:1px solid var(--rule);padding-left:4.6cqw}
+#ortho-concepts .facts b {display:block;font-size:1.58cqw;color:var(--ink);margin-bottom:.2em;letter-spacing:-.025em}
+#ortho-concepts .facts i {color:var(--accent);font-size:2.25cqw}
+#ortho-concepts .warm header,#ortho-concepts .links {border-bottom:1px solid var(--rule);margin:0 5.8cqw;padding:0}
+#ortho-concepts .warm .brand {font:normal 2.15cqw var(--serif)}
+#ortho-concepts .warm .brand i {font-size:1.3em}
+#ortho-concepts .warm .location {border-bottom:1px solid currentColor;padding:.45em 0}
+#ortho-concepts .warm .hero {justify-content:center;gap:6.5cqw}
+#ortho-concepts .portrait {width:36cqw;height:39cqw;border-radius:50% 50% 1cqw 1cqw;overflow:hidden}
+#ortho-concepts .warm .intro {margin:0;width:39cqw}
+#ortho-concepts .warm .tag {font-size:max(10px,.94cqw)}
+#ortho-concepts .warm h1 {font:normal calc(6.6cqw * var(--scale,1))/.99 var(--serif);letter-spacing:-.051em}
+#ortho-concepts .warm em {color:var(--accent);font-style:italic}
+#ortho-concepts .warm p {font-size:max(14px,1.42cqw);width:36cqw}
+#ortho-concepts .warm .cta {margin-top:2.5cqw;font-weight:500}
+#ortho-concepts .links {border-top:1px solid var(--rule);border-bottom:0;gap:3.8cqw}
+#ortho-concepts .links button {font:2.05cqw var(--serif);letter-spacing:-.035em;justify-content:space-between}
+#ortho-concepts .links i {padding:.4em;border:1px solid var(--rule);border-radius:50%;font-size:.76em}
+#ortho-concepts .sport header {border-bottom:1px solid var(--rule)}
+#ortho-concepts .sport .brand {text-transform:uppercase;font-size:1.4cqw;letter-spacing:-.025em;font-style:italic;font-weight:800}
+#ortho-concepts .sport .brand svg {width:1.65em}
+#ortho-concepts .sport .hero {background:#020617}
+#ortho-concepts .sport .runner {position:absolute;inset:0;z-index:-2;object-position:50% 56%}
+#ortho-concepts .sport .hero::before {content:"";position:absolute;inset:0;background:linear-gradient(90deg,#020615 3%,#020617de 32%,transparent 64%);z-index:-1}
+#ortho-concepts .sport .tag::before {content:"";width:2.2em;height:.85em;background:repeating-linear-gradient(90deg,currentColor 0 .24em,transparent .24em .45em);transform:skew(-28deg)}
+#ortho-concepts .sport h1 {
+  font-size:calc(6.9cqw * var(--scale,1));font-family:"Helvetica Neue",Arial,sans-serif;
+  font-weight:900;line-height:.98;letter-spacing:-.055em;text-transform:uppercase;
+  transform:skew(-9deg) scaleX(.86); transform-origin:0 70%;
+}
+#ortho-concepts .sport em {color:var(--accent);font-style:normal}
+#ortho-concepts .sport p {width:36cqw;font-size:max(14px,1.4cqw)}
+#ortho-concepts .sport .cta {color:var(--paper);margin-top:2.6cqw;gap:2.6em}
+#ortho-concepts .services {padding:0 5.8cqw;gap:3cqw}
+#ortho-concepts .services button {font-size:1.65cqw;font-weight:500;letter-spacing:-.03em;gap:1.1em;border-bottom:1px solid var(--rule);padding:.85em 0}
+#ortho-concepts .services i {margin-left:auto}
+#ortho-concepts .services small {font:normal .68em monospace;color:var(--accent)}
+#ortho-concepts .med dialog {
+  background:var(--paper);color:var(--ink);border:1px solid var(--rule);border-radius:min(22px,var(--round));padding:clamp(22px,4vw,44px);
+  width:min(500px,90%); margin:auto;max-height:90%;font:16px/1.5 "Helvetica Neue",Arial,sans-serif;
+}
+#ortho-concepts dialog::backdrop {background:rgba(3,12,24,.55)}
+#ortho-concepts .med dialog h2 {font-size:1.7em;line-height:1.16;letter-spacing:-.04em;font-weight:600;padding-right:1em;margin-bottom:.65em}
+#ortho-concepts .med dialog p {font-size:1em;width:auto}
+#ortho-concepts .med dialog .close {position:absolute;top:8px;right:8px;width:44px;height:44px;justify-content:center}
+#ortho-concepts .med dialog .item {border-top:1px solid var(--rule);width:100%;padding:.8em 0;justify-content:space-between}
+#ortho-concepts .med dialog p+.item {margin-top:1.5em}
+@container (min-width:701px) and (max-width:930px) {
+  #ortho-concepts .layout {grid-template-rows:9cqw 49cqw 12cqw}
+  #ortho-concepts .med header {font-size:12px}
+  #ortho-concepts .brand {font-size:1.9cqw}
+  #ortho-concepts .med nav {gap:2cqw}
+  #ortho-concepts .med .cta {padding:.9em 1.25em}
+  #ortho-concepts .med p {width:40cqw}
+  #ortho-concepts .facts b {font-size:14px}
+  #ortho-concepts .facts button+button {padding-left:3cqw}
+  #ortho-concepts .sport .brand {font-size:1.62cqw}
+  #ortho-concepts .warm .intro {width:42cqw}
+  #ortho-concepts .warm p {width:100%;font-size:13px}
+}
+@container (max-width:700px) {
+  #ortho-concepts .layout {display:flex;flex-direction:column;font-size:14px;min-height:max(790px,calc(590px + 49cqw))}
+  #ortho-concepts .med header {height:68px;font-size:12px;gap:5px;padding:0 5cqw}
+  #ortho-concepts .med .brand {font-size:clamp(14px,4.2cqw,21px);gap:6px}
+  #ortho-concepts .med .brand i {font-size:1.2em}
+  #ortho-concepts .med .location {padding:0;gap:4px;border:0;min-height:44px}
+  #ortho-concepts .med nav {display:none}
+  #ortho-concepts .med .hero {flex-direction:column-reverse;align-items:stretch;justify-content:space-between;gap:0;flex:1}
+  #ortho-concepts .med .intro {width:auto;margin:0;padding:30px 6cqw 24px}
+  #ortho-concepts .med .tag {font-size:10px;letter-spacing:.095em}
+  #ortho-concepts .med h1 {font-size:calc(clamp(40px,12cqw,57px) * var(--scale,1));margin:14px 0 16px}
+  #ortho-concepts .med p {width:auto;font-size:15px;max-width:440px}
+  #ortho-concepts .med .cta {font-size:14px;padding:14px 18px;gap:12px}
+  #ortho-concepts .actions {margin-top:22px;gap:16px}
+  #ortho-concepts .med .more {font-size:13px}
+  #ortho-concepts .knee,#ortho-concepts .portrait,#ortho-concepts .sport .runner {position:relative;width:100%;flex:1 0 200px;min-height:200px}
+  #ortho-concepts .knee img,#ortho-concepts .portrait img {position:absolute;inset:0}
+  #ortho-concepts .knee img {mask-image:linear-gradient(transparent,black 22%);object-position:50% 54%}
+  #ortho-concepts .med .point {width:38px;top:56%}
+  #ortho-concepts .facts {grid-template-columns:1fr 1fr;gap:14px 6px;padding:20px 0}
+  #ortho-concepts .facts button {font-size:12px;gap:9px;align-items:flex-start}
+  #ortho-concepts .facts b {font-size:14px}
+  #ortho-concepts .facts i {font-size:17px}
+  #ortho-concepts .facts button+button {padding:0;border:0}
+  #ortho-concepts .facts button:last-child {grid-column:1/-1;border-top:1px solid var(--rule);padding-top:15px}
+  #ortho-concepts .warm header {margin:0 5cqw;padding:0}
+  #ortho-concepts .warm .brand {font-size:clamp(16px,4.75cqw,24px)}
+  #ortho-concepts .warm .intro {text-align:center}
+  #ortho-concepts .warm p {margin:auto}
+  #ortho-concepts .warm .tag {justify-content:center}
+  #ortho-concepts .warm .cta,#ortho-concepts .sport .cta {margin-top:20px}
+  #ortho-concepts .portrait {border-radius:130px 130px 0 0;width:89%;margin:0 auto}
+  #ortho-concepts .portrait img {object-position:center 18%}
+  #ortho-concepts .links,#ortho-concepts .services {grid-template-columns:1fr;gap:0}
+  #ortho-concepts .links button,#ortho-concepts .services button {font-size:18px;padding:12px 0;border-bottom:1px solid var(--rule)}
+  #ortho-concepts .links i {border:0}
+  #ortho-concepts .sport .brand {font-size:clamp(11px,3.3cqw,18px)}
+  #ortho-concepts .sport h1 {font-size:calc(clamp(38px,11.6cqw,60px) * var(--scale,1))}
+  #ortho-concepts .sport .intro {padding-bottom:0}
+  #ortho-concepts .sport .runner {mask-image:linear-gradient(transparent,#000 20%);z-index:0;object-position:right center;height:0}
+  #ortho-concepts .services button {font-size:16px;min-height:56px}
+}
+@container (max-width:360px) {
+  #ortho-concepts .med .location i,#ortho-concepts .more i {display:none}
+  #ortho-concepts .med .cta {font-size:13px;gap:5px;padding:12px}
+  #ortho-concepts .warm .brand {font-size:15px}
+  #ortho-concepts .actions {gap:12px}
+}

@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Кабінет лікаря — Олег Голомовзий</title>
+  <meta name="robots" content="noindex,nofollow">
+  <link rel="icon" href="assets/logo.svg">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="calendar.css">
+  <script src="calendar.js" defer></script>
+</head>
+<body>
+  <header class="wrap">
+    <a class="brand" href="index.html"><img src="assets/logo.svg" width="36" height="36" alt="">Олег Голомовзий</a>
+    <a href="index.html" class="more">← Головна</a>
+  </header>
+  <main>
+    <div class="wrap workspace">
+      <div id="demo" hidden>Демонстраційний режим. Вводьте лише вигадані дані. Реального запису й надсилання повідомлень немає.</div>
+      <div class="row heading">
+        <h1>Кабінет лікаря</h1>
+        <button hidden id="logout" class="outline-btn">Вийти</button>
+      </div>
+      <p id="error" role="alert"></p>
+      <p id="loading" role="status">Завантажуємо розклад…</p>
+      <form id="login" class="panel stack" hidden>
+        <h2 id="loginTitle">Вхід до кабінету</h2>
+        <label id="activation" hidden>Одноразовий код активації
+          <input name="code" type="password" autocomplete="off">
+          <small>Код збережено у файлі activation.txt у приватній папці сервера. Він потрібен лише для першого входу.</small>
+        </label>
+        <label id="credential">Пароль
+          <input name="password" type="password" autocomplete="current-password" required minlength="12" maxlength="256">
+        </label>
+        <button class="button">Увійти</button>
+      </form>
+      <div id="app" hidden>
+        <div class="context">Графік за київським часом · <button id="refresh">Оновити</button></div>
+        <div class="columns">
+          <div class="panel date-panel">
+            <div class="row month">
+              <button id="previous" aria-label="Попередній місяць">‹</button>
+              <h2 id="month" aria-live="polite"></h2>
+              <button id="next" aria-label="Наступний місяць">›</button>
+            </div>
+            <div class="week" aria-hidden="true"><b>Пн</b><b>Вт</b><b>Ср</b><b>Чт</b><b>Пт</b><b>Сб</b><b>Нд</b></div>
+            <div id="days" class="week"></div>
+            <div class="legend"><span class="dot"></span>Є пацієнти</div>
+            <button id="nearest" class="outline-btn">Сьогодні</button>
+          </div>
+          <div class="panel content">
+            <div class="row"><h2 id="day"></h2><span class="zone">Київ</span></div>
+            <div id="slots" aria-live="polite"></div>
+            <details id="edit">
+              <summary>Додати години прийому</summary>
+              <form class="stack" id="schedule">
+                <div class="fields">
+                  <label>Початок<input type="time" name="from" min="06:00" max="22:00" value="10:00" required></label>
+                  <label>Кінець<input type="time" name="to" min="06:00" max="22:00" value="11:00" required></label>
+                  <label>Хвилин на прийом<select name="minutes"><option>15</option><option>20</option><option>30</option><option>45</option><option>60</option><option>90</option></select></label>
+                  <label>Кількість тижнів<input name="weeks" type="number" min="1" max="12" value="1" required></label>
+                </div>
+                <small>Години додаються на обрану дату. Якщо вказати більше одного тижня, вони повторюватимуться щотижня в цей самий день.</small>
+                <p id="scheduleError" role="alert"></p>
+                <button class="button">Додати в розклад</button>
+              </form>
+            </details>
+            <p id="result" role="status"></p>
+          </div>
+        </div>
+        <section class="panel lower">
+          <h2>Майбутні записи</h2>
+          <div id="upcoming"></div>
+        </section>
+        <section class="panel lower stack" id="telegram">
+          <h2>Сповіщення в Telegram</h2>
+          <p id="botStatus"></p>
+          <form id="botStart" class="stack" hidden>
+            <p>Створіть окремого бота через <a href="https://t.me/BotFather" target="_blank" rel="noreferrer">@BotFather</a> командою /newbot. Токен зберігатиметься на сервері. Використовуйте бота лише для цього сайту.</p>
+            <label>Токен бота<input name="token" type="password" autocomplete="off" required></label>
+            <button class="outline-btn">Підключити бота</button>
+          </form>
+          <div class="stack" id="pair" hidden>
+            <p>Відкрийте бота у своєму Telegram і натисніть «Старт». Ви отримуватимете сповіщення про нові записи пацієнтів і скасування прийомів.</p>
+            <a class="button" id="inviteUrl" target="_blank" rel="noopener noreferrer nofollow">Підключити Telegram</a>
+            <small id="expires"></small>
+          </div>
+          <button id="retry" class="outline-btn" hidden>Повторити надсилання</button>
+          <details id="botSettings" hidden>
+            <summary>Налаштування Telegram</summary>
+            <div class="stack">
+              <button class="outline-btn" id="renew" hidden>Створити нове посилання</button>
+              <button id="disconnect" class="danger">Відключити Telegram</button>
+            </div>
+          </details>
+          <p id="botError" role="alert"></p>
+        </section>
+      </div>
+      <noscript>Увімкніть JavaScript, щоб відкрити календар.</noscript>
+    </div>
+  </main>
+  <dialog id="manual">
+    <form class="stack" id="manualForm">
+      <h2>Додати пацієнта</h2>
+      <p id="manualTime"></p>
+      <label>Ім’я та прізвище<input name="name" autocomplete="off" minlength="2" maxlength="80" required></label>
+      <label>Телефон<input name="phone" autocomplete="off" type="tel" maxlength="24" required></label>
+      <p id="manualError" role="alert"></p>
+      <div class="row">
+        <button type="button" class="outline-btn" id="dismiss">Назад</button>
+        <button type="submit" class="button">Записати</button>
+      </div>
+    </form>
+  </dialog>
+  <footer class="wrap">
+    <span>© Голомовзий Олег Вікторович</span>
+    <a href="booking.html">Запис на прийом</a>
+  </footer>
+</body>
+</html>
